@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIFI Coaching Center</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0056b3">
+    
+    <style>
+        /* CSS Design */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+        header { background-color: #0056b3; color: white; padding: 25px 15px; text-align: center; border-bottom: 4px solid #ffcc00; }
+        header h1 { margin: 0; font-size: 28px; }
+        header p { margin: 5px 0 0; font-size: 16px; opacity: 0.9; }
+        .container { padding: 15px; max-width: 800px; margin: auto; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        h2 { color: #0056b3; border-bottom: 2px solid #f0f4f8; padding-bottom: 10px; margin-top: 0; }
+        
+        /* Classes Section */
+        .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .class-box { background: #e9f2fb; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; color: #0056b3; border: 1px solid #cce0f5; }
+        
+        /* Table Design */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #0056b3; color: white; }
+        
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; text-align: center; cursor: pointer; border: none; font-size: 16px; width: 100%; box-sizing: border-box; margin-top: 10px;}
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-call { background-color: #0056b3; color: white; }
+        .btn-submit { background-color: #ff9900; color: white; margin-top: 15px; }
+        
+        /* Video Container */
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 15px; border-radius: 8px; overflow: hidden; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* Form styling */
+        input[type="text"], input[type="file"] { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HIFI Coaching Center</h1>
+        <p>Mathematics Expert: Saurabh Mishra</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>Welcome to HIFI Coaching</h2>
+            <p>Empowering students of classes 8, 9, and 10 with strong mathematical foundations. Join us to unlock your full potential!</p>
+        </div>
+
+        <div class="card">
+            <h2>Our Math Classes</h2>
+            <div class="class-grid">
+                <div class="class-box">Class 8th Math</div>
+                <div class="class-box">Class 9th Math</div>
+                <div class="class-box">Class 10th Math (Board)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Sunday Tests (Mandatory)</h2>
+            <p>Har Sunday ko mandatory test hota hai. Upcoming tests ki list niche di gayi hai:</p>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Topic</th>
+                </tr>
+                <tr>
+                    <td>Next Sunday</td>
+                    <td>8th, 9th, 10th</td>
+                    <td>Weekly Revision</td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+                <h3>Submit Test Answers</h3>
+                <form id="testForm" onsubmit="submitAnswers(event)">
+                    <label>Student Name:</label>
+                    <input type="text" id="studentName" required placeholder="Enter your name">
+                    
+                    <label style="display:block; margin-top:10px;">Upload Answer Sheet (Photo/PDF):</label>
+                    <input type="file" id="answerFile" required>
+                    
+                    <button type="submit" class="btn btn-submit">Submit Answers</button>
+                </form>
+                <p id="submissionStatus" style="color: green; display: none; margin-top: 10px;">✅ Answers submitted successfully!</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Video Lectures</h2>
+            <p>Hamare latest YouTube videos yahan dekhein:</p>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_HERE" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Contact Us</h2>
+            <p><strong>📍 Address:</strong> Chiraiyatand, Hujurpur, Bahraich</p>
+            
+            <a href="tel:8004032841" class="btn btn-call">📞 Call Us: 8004032841</a>
+            <a href="https://wa.me/919918999013" class="btn btn-whatsapp">💬 WhatsApp: 9918999013</a>
+        </div>
+    </div>
+
+    <script>
+        // Form Submission Mock Backend
+        function submitAnswers(event) {
+            event.preventDefault(); // Prevents page reload
+            const studentName = document.getElementById("studentName").value;
+            
+            // Placeholder for backend API connection (e.g., sending data to Google Sheets or your server)
+            console.log("Sending data to backend for:", studentName);
+            
+            // Show success message
+            document.getElementById("submissionStatus").style.display = "block";
+            document.getElementById("testForm").reset();
+            
+            setTimeout(() => {
+                document.getElementById("submissionStatus").style.display = "none";
+            }, 3000);
+        }
+
+        // Service Worker Registration for PWA (App Install feature)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
